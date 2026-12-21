@@ -1,0 +1,4 @@
+# Test-only dependencies. Install with:  pip install -r requirements-dev.txt
+# Then run the suite with:  pytest -q
+pytest==9.0.3
+pytest-asyncio==0.24.0

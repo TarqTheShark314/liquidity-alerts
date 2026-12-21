@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env
+.env.local
+
+# Logs and data
+alert_logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+__pycache__/
+.env
+*.pyc
+alert_logs/
+*.db
+*.sqlite
+.pytest_cache/

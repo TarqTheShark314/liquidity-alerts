@@ -1,0 +1,21 @@
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+httpx==0.27.2
+pydantic==2.9.2
+anthropic==0.39.0
+mplfinance==0.12.10b0
+# mplfinance 0.12.x imports `six` without declaring it (upstream packaging
+# bug). The old Nixpacks builds got six transitively; Railway's Railpack/uv
+# resolver installs only DECLARED deps, so the 2026-11-02 rebuild crashed at
+# boot with ModuleNotFoundError: six. Pin it explicitly.
+six==1.16.0
+pandas==2.2.3
+openpyxl==3.1.5
+websockets==13.1
+# Phase B: Hyperliquid SDK for the execution engine. Pulls in eth-account
+# and a few small deps. Safe to install even on deploys that won't trade —
+# the engine refuses live mode without explicit env vars set.
+hyperliquid-python-sdk==0.10.0
+# Phase B6: Fernet symmetric encryption for sub-account agent keys at
+# rest. Key derived from ADMIN_SECRET; never store agent keys plaintext.
+cryptography==43.0.1
